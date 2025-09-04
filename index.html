@@ -9054,6 +9054,19 @@ document.addEventListener('DOMContentLoaded', function() {
   // Инициализация
   updateNavigationIcon();
 });
+
+  // Автоматическое обновление интерфейса при изменении корзины
+function initCartObservers() {
+    // Обновляем кнопки при загрузке страницы
+    setTimeout(() => {
+        cart.forEach(item => {
+            updateAddToCartButton(item.productId);
+        });
+    }, 1000);
+}
+
+// Запускаем при загрузке
+document.addEventListener('DOMContentLoaded', initCartObservers);
 </script>
 
 <script>
